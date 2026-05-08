@@ -68,6 +68,14 @@ trait ApiResponseTrait
     }
 
     /**
+     * Return a 401 Unauthorized response.
+     */
+    protected function unauthorizedResponse(string $message = 'Unauthorized'): JsonResponse
+    {
+        return $this->errorResponse($message, null, 401);
+    }
+
+    /**
      * Return a 403 Forbidden response.
      */
     protected function forbiddenResponse(string $message = 'Forbidden'): JsonResponse

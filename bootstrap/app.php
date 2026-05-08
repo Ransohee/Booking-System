@@ -18,6 +18,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
         ]);
 
+        $middleware->api(append: [
+            \Illuminate\Http\Middleware\HandleCors::class,
+        ]);
+
+        $middleware->appendToGroup('api', [
+            \App\Http\Middleware\ForceJsonResponse::class,
+        ]);
         $middleware->validateCsrfTokens(except: [
             'api/payments/webhook',
         ]);
